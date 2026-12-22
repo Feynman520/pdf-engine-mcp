@@ -4,7 +4,7 @@
 
 **네이티브 PDF 엔진 두 개** — **PDFium**(크롬의 PDF 렌더 엔진, `pypdfium2`)과 **pypdf**(+`cryptography`) — 를 호출해 일상적인 PDF 작업 전체를 다루는 로컬 MCP 서버입니다: **조회, 병합/분할, 페이지 수술, 워터마크, 페이지→이미지 렌더링, 텍스트/이미지 추출, 양식(AcroForm) 채우기, 암호화/해제, 압축, 첨부파일 심기/꺼내기, 북마크·메타데이터 쓰기**.
 
-> 설계 철학: 형제 프로젝트([word](https://github.com/Feynman520/d01-p04-word-engine-mcp) / [excel](https://github.com/Feynman520/d01-p02-excel-engine-mcp) / [ppt](https://github.com/Feynman520/d01-p03-ppt-engine-mcp) / [hwp](https://github.com/Feynman520/d01-p01-hwp-form-automation-mcp))와 동일 — 파일을 손으로 쑤시지 않고 **엔진을 호출**한다. 단, 오피스 형제들과 달리 자동화할 상주 데스크톱 앱이 없으므로 이 서버는 **무상태(stateless)** 입니다: COM 세션도 워커 스레드도 없고 크로스플랫폼입니다. 모든 도구 호출은 열기 → 작업 → `out_path` 저장 → 닫기로 끝나며, 원본은 절대 수정하지 않습니다.
+> 설계 철학: 형제 프로젝트([word](https://github.com/Feynman520/word-engine-mcp) / [excel](https://github.com/Feynman520/excel-engine-mcp) / [ppt](https://github.com/Feynman520/ppt-engine-mcp) / [hwp](https://github.com/Feynman520/hwp-form-automation-mcp))와 동일 — 파일을 손으로 쑤시지 않고 **엔진을 호출**한다. 단, 오피스 형제들과 달리 자동화할 상주 데스크톱 앱이 없으므로 이 서버는 **무상태(stateless)** 입니다: COM 세션도 워커 스레드도 없고 크로스플랫폼입니다. 모든 도구 호출은 열기 → 작업 → `out_path` 저장 → 닫기로 끝나며, 원본은 절대 수정하지 않습니다.
 
 ## 요구 사항
 
@@ -15,8 +15,8 @@
 ## 설치
 
 ```powershell
-git clone https://github.com/Feynman520/d01-p05-pdf-engine-mcp.git
-cd d01-p05-pdf-engine-mcp
+git clone https://github.com/Feynman520/pdf-engine-mcp.git
+cd pdf-engine-mcp
 py -3.12 -m venv .venv          # 또는: python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```

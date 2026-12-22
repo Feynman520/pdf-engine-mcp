@@ -4,7 +4,7 @@
 
 A local MCP server that drives **two native PDF engines** — **PDFium** (Chromium's PDF renderer, via `pypdfium2`) and **pypdf** (+`cryptography`) — to cover the full everyday PDF workflow: **inspect, merge/split, page surgery, watermark, render pages to images, extract text/images, fill AcroForm fields, encrypt/decrypt, compress, embed/extract attachments, rewrite bookmarks and metadata**.
 
-> Design philosophy: same as its siblings ([word](https://github.com/Feynman520/d01-p04-word-engine-mcp) / [excel](https://github.com/Feynman520/d01-p02-excel-engine-mcp) / [ppt](https://github.com/Feynman520/d01-p03-ppt-engine-mcp) / [hwp](https://github.com/Feynman520/d01-p01-hwp-form-automation-mcp)) — expose **engine calls**, not hand-rolled file poking. Unlike the Office siblings there is no desktop app to automate, so this server is **stateless**: no COM session, no worker thread, fully cross-platform. Every tool call opens the file, works, writes to `out_path`, and closes. Originals are never modified.
+> Design philosophy: same as its siblings ([word](https://github.com/Feynman520/word-engine-mcp) / [excel](https://github.com/Feynman520/excel-engine-mcp) / [ppt](https://github.com/Feynman520/ppt-engine-mcp) / [hwp](https://github.com/Feynman520/hwp-form-automation-mcp)) — expose **engine calls**, not hand-rolled file poking. Unlike the Office siblings there is no desktop app to automate, so this server is **stateless**: no COM session, no worker thread, fully cross-platform. Every tool call opens the file, works, writes to `out_path`, and closes. Originals are never modified.
 
 ## Requirements
 
@@ -15,8 +15,8 @@ A local MCP server that drives **two native PDF engines** — **PDFium** (Chromi
 ## Install
 
 ```powershell
-git clone https://github.com/Feynman520/d01-p05-pdf-engine-mcp.git
-cd d01-p05-pdf-engine-mcp
+git clone https://github.com/Feynman520/pdf-engine-mcp.git
+cd pdf-engine-mcp
 py -3.12 -m venv .venv          # or: python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
